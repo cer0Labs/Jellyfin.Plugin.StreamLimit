@@ -1,16 +1,22 @@
-name: "StreamLimit"
-guid: "d98fbe02-daf3-4c09-a832-4b4e1d07326c"
-version: "1.1.0.3"
+name: "StreamLimiterIP"
+guid: "bd557f0c-154d-4980-a537-5058242c1d75"
+version: "1.2.0.0"
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 overview: "Stream Limiter"
 description: "Limit the number of streams a user can have."
 category: "General"
-owner: "JellyboxAD"
+owner: "cer0Labs"
 timestamp: "2026-07-17T00:00:00Z"
 artifacts:
   - "Jellyfin.Plugin.StreamLimit.dll"
 changelog: |-
+
+  ### [v1.2.0.0]
+  - Fork of JellyboxAD's StreamLimiter v1.1.0.4, with its own name and id
+  - NEW: "Only one IP address at a time, per user" (Limits, off by default): the streams of a user must come from the same public IP address, up to their limit
+  - NEW: "Except users with their own limit" (Limits, on by default)
+  - NEW: separate message text for streams blocked by that rule (Message)
 
   ### [v1.1.0.4]
   - NEW: "Count each playback, not each device" (Blocking, beta, off by default): browser tabs share one device id and one Jellyfin session, so they counted as one stream; on, each playback counts (PlaySessionId), also against a copied device id. A playback is refused only once it really overlaps another one, so a quality switch or the next episode is never refused

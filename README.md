@@ -1,4 +1,6 @@
-# Jellyfin Stream Limiter Plugin
+# Jellyfin Stream Limiter IP Plugin
+
+> **Fork of [JellyboxAD/Jellyfin.Plugin.StreamLimit](https://github.com/JellyboxAD/Jellyfin.Plugin.StreamLimit)** (v1.1.0.4), modified in December 2026. It adds [one IP address at a time](#one-ip-address-at-a-time), and has its own name and id so the original's updates never replace it. **Do not install both**: they share the same API and settings file. The installation links below are the original's.
 
 ![Stream Limiter](Readme-data/LOGO.png)
 
@@ -8,8 +10,8 @@ Limit the number of simultaneous streams per user on your Jellyfin server — wi
 
 | Jellyfin server | Plugin version | Build |
 |---|---|---|
-| **10.11.0 → 10.11.x** | `1.1.0.x` | `net9.0` |
-| **12.0 → 12.x** (tested up to 12.4) | `1.1.1.x` | `net10.0` |
+| **10.11.0 → 10.11.x** | `1.2.0.x` | `net9.0` |
+| **12.0 → 12.x** (this fork tested on 12.2) | `1.2.1.x` | `net10.0` |
 
 One manifest serves both: your server installs the right build automatically. Same features on both lines.
 
@@ -74,6 +76,23 @@ Defaults are safe: install, set a limit, done. The settings page (**Dashboard �
 - A paused stream still counts while its client keeps reporting playback to Jellyfin (most clients do, every few seconds). A media connection left open without sending anything (phone asleep, network lost, app killed) does not.
 - Administrators are not limited while *Never limit administrators* is on (default); the table shows which limit applies to each user and why.
 - **Set the own limit of the users shown** applies one value to every user matching the search, in one go.
+
+### One IP address at a time
+
+*Limits → Only one IP address at a time, per user* (off by default). All the simultaneous streams of a user must come from the same public IP address; the stream limit counts within it. With a default limit of 3:
+
+| Situation | Result |
+|---|---|
+| Up to 3 devices behind the same IP address | Allowed |
+| A 4th device behind it | Blocked by the limit |
+| Any device from another IP address while one is playing | Blocked by this rule |
+
+- The first place to play wins: a stream that stays on its network is never cut by this rule.
+- A device playing alone can change network (Wi-Fi to mobile data). If another device of the user is still playing on the first network, the one that moved is refused.
+- IPv6 clients are compared by `/64` prefix. A home where some devices use IPv4 and others IPv6 looks like two places: offer the server over only one of them.
+- Devices on the server's own local network (private addresses) count as one place. Behind a reverse proxy, set *Known proxies* in Jellyfin's networking settings; otherwise every client seems local and the rule blocks nobody.
+- It only applies to users with a stream limit. *Except users with their own limit* (on by default) leaves out those with a number in the table, and administrators follow *Never limit administrators*.
+- *Message → Text when already playing from another IP address* sets its own message.
 
 ### Blocking
 
@@ -249,7 +268,7 @@ The plugin has no external dependencies, so each release zip contains a single D
 Two rules keep every server able to load the plugin (both are checked by tests):
 
 - **Build against the first release of a Jellyfin line** (`10.11.0`, `12.0.0`), never a floating `10.11.*` and never a later 12.x (every 12.x minor bumps the assembly version). The DLL records the Jellyfin versions it was compiled against, and an older server refuses a plugin that asks for a newer version (issue #19).
-- **The DLL version must match the manifest version** of its build (`1.1.0.x` for 10.11, `1.1.1.x` for Jellyfin 12, both set in `Directory.Build.props`). Jellyfin uses it to build the logo and plugin-management URLs.
+- **The DLL version must match the manifest version** of its build (`1.2.0.x` for 10.11, `1.2.1.x` for Jellyfin 12, both set in `Directory.Build.props`). Jellyfin uses it to build the logo and plugin-management URLs.
 
 ### Releasing
 

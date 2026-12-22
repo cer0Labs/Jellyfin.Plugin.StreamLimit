@@ -15,8 +15,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-REPO = "JellyboxAD/Jellyfin.Plugin.StreamLimit"
-GUID = "d98fbe02-daf3-4c09-a832-4b4e1d07326c"
+REPO = "cer0Labs/Jellyfin.Plugin.StreamLimit"
+GUID = "bd557f0c-154d-4980-a537-5058242c1d75"
 
 
 def read_versions():
@@ -60,7 +60,7 @@ def check_line_ordering(versions, jf12):
     if too_high:
         sys.exit(f"Jellyfin 12 build {jf12} must be greater than every 10.11 build in manifest.json, "
                  f"but these are not lower: {', '.join(sorted(too_high, key=version_key))}. "
-                 f"Fix the versions in Directory.Build.props (10.11 = 1.1.0.x, Jellyfin 12 = 1.1.1.x).")
+                 f"Fix the versions in Directory.Build.props (10.11 = 1.2.0.x, Jellyfin 12 = 1.2.1.x).")
 
 
 def upsert(versions, entry):

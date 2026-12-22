@@ -59,16 +59,17 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public static Plugin? Instance { get; private set; }
 
     /// <inheritdoc />
-    public override string Name => "StreamLimiter";
+    public override string Name => "StreamLimiterIP";
 
     /// <inheritdoc />
-    public override Guid Id => Guid.Parse("d98fbe02-daf3-4c09-a832-4b4e1d07326c");
+    public override Guid Id => Guid.Parse("bd557f0c-154d-4980-a537-5058242c1d75");
 
     /// <inheritdoc />
-    public override string Description => "Limit the number of simultaneous streams per user.";
+    public override string Description => "Limit the number of simultaneous streams per user, optionally from one IP address at a time.";
 
     /// <summary>
-    /// Gets the name of the configuration file.
+    /// Gets the name of the configuration file. The same as the original StreamLimiter plugin on
+    /// purpose, so its settings are kept when switching between the two.
     /// </summary>
     public override string ConfigurationFileName => "Jellyfin.Plugin.StreamLimit.xml";
 
@@ -118,7 +119,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
                 // Sidebar entry in the dashboard: jellyfin-web labels it with DisplayName
                 // (empty without it) and draws MenuIcon as a Material icon.
                 EnableInMainMenu = true,
-                DisplayName = "Stream Limiter",
+                DisplayName = "Stream Limiter IP",
                 MenuIcon = "block",
                 EmbeddedResourcePath = string.Format(CultureInfo.InvariantCulture, "{0}.Configuration.configPage.html", GetType().Namespace),
             },
